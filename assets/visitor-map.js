@@ -68,7 +68,7 @@
       markers["place-" + name] = {
         latLng: [lat, lon],
         name: label,
-        style: { r: 2.7 + 8.1 * Math.sqrt(visits / maxVisits) },
+        style: { r: 1.8 + 5.4 * Math.sqrt(visits / maxVisits) },
       };
       total += visits;
     }
