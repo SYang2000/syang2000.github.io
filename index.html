@@ -131,8 +131,8 @@
   /* publications: plain academic list with paper figures */
   .pubnote { color: var(--muted); font-size: 13px; margin: -6px 0 22px; }
   .paper { display: grid; grid-template-columns: 220px 1fr; gap: 26px; align-items: start; margin-bottom: 30px; scroll-margin-top: 60px; }
-  .pimg { display: block; }
-  .pimg img { width: 100%; height: auto; max-height: 150px; object-fit: contain; display: block; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+  .pimg { display: block; width: 220px; max-width: 100%; }
+  .pimg img { width: 100%; aspect-ratio: 22 / 15; object-fit: contain; display: block; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
   .ptitle { display: block; color: var(--text); font-weight: 500; font-size: 15px; line-height: 1.45; margin-bottom: 4px; }
   .ptitle:hover { color: var(--accent); text-decoration: none; }
   .pauth { font-size: 13.5px; color: var(--body); line-height: 1.55; }
@@ -142,7 +142,7 @@
   .plinks { font-size: 13.5px; margin-top: 3px; color: var(--muted); }
   span.ptitle:hover { color: var(--text); }
   .paper:target .ptitle { color: var(--accent); }
-  @media (max-width: 720px) { .paper { grid-template-columns: 1fr; gap: 10px; } .pimg img { max-height: none; } }
+  @media (max-width: 720px) { .paper { grid-template-columns: 1fr; gap: 10px; } }
 
   /* lists */
   .exp .job { display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
