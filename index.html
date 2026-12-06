@@ -156,17 +156,10 @@
   .rows > div { display: flex; justify-content: space-between; gap: 20px; padding: 3px 0; }
   .rows .r { color: var(--muted); white-space: nowrap; font-size: 13.5px; }
 
-  .hits img { height: 18px; vertical-align: -4px; margin-left: 10px; border-radius: 3px; }
-  .visitor-maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 24px; margin-top: 40px; }
-  .visitor-maps figure { min-width: 0; margin: 0; }
-  .visitor-maps figcaption { margin-bottom: 6px; font-size: 14px; font-weight: 500; }
-  #history-map { display: block; width: 100%; background: var(--accent-soft); border-radius: 8px; }
-  #history-map circle { fill: var(--accent); stroke: var(--surface); stroke-width: .45; }
-  .visitor-maps details { margin-top: 6px; font-size: 13px; }
-  .visitor-maps summary { cursor: pointer; color: var(--accent); }
-  .visitor-cities { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin: 6px 0; }
-  .visitor-cities dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; }
-  .visitors { width: 400px; max-width: 100%; border-radius: 8px; overflow: hidden; }
+  .visitors { width: 400px; max-width: 100%; margin: 40px auto 0; text-align: center; }
+  .visitors #mapmyvisitors-widget { max-width: 100%; border-radius: 8px; overflow: hidden; }
+  .visitors .mapmyvisitors-map { max-width: 100%; height: auto !important; aspect-ratio: 2.04; background-size: 100% 100%; }
+  .visitors figcaption { color: var(--body); font-size: 12px; margin-top: 4px; }
   footer { margin-top: 56px; color: var(--muted); font-size: 12px; text-align: center; }
 </style>
 </head>
@@ -428,56 +421,14 @@
     <div class="qr-box"><img src="assets/wechat_qr.png" alt="WeChat QR code"><button class="qr-close" aria-label="Close">×</button></div>
   </div>
 
-  <div class="visitor-maps">
-    <figure>
-      <figcaption id="history-caption">Historical visits</figcaption>
-      <svg id="history-map" viewBox="0 0 360 145" role="img" aria-labelledby="history-caption">
-        <image href="assets/visitor-land.svg" width="360" height="145"/>
-      </svg>
-      <details>
-        <summary>Visits by city</summary>
-        <dl class="visitor-cities">
-          <dt data-lat="-37.81" data-lon="144.96">Melbourne</dt><dd>64</dd>
-          <dt data-lat="39.90" data-lon="116.41">Beijing</dt><dd>52</dd>
-          <dt data-lat="31.23" data-lon="121.47">Shanghai</dt><dd>47</dd>
-          <dt data-lat="37.77" data-lon="-122.42">San Francisco</dt><dd>42</dd>
-          <dt data-lat="30.27" data-lon="120.16">Hangzhou</dt><dd>37</dd>
-          <dt data-lat="1.35" data-lon="103.82">Singapore</dt><dd>27</dd>
-          <dt data-lat="42.36" data-lon="-71.06">Boston</dt><dd>24</dd>
-          <dt data-lat="22.54" data-lon="114.06">Shenzhen</dt><dd>22</dd>
-          <dt data-lat="22.32" data-lon="114.17">Hong Kong</dt><dd>20</dd>
-          <dt data-lat="41.88" data-lon="-87.63">Chicago</dt><dd>15</dd>
-          <dt data-lat="47.61" data-lon="-122.33">Seattle</dt><dd>14</dd>
-          <dt data-lat="-35.28" data-lon="149.13">Canberra</dt><dd>8</dd>
-        </dl>
-      </details>
-    </figure>
-    <figure>
-      <figcaption>Live visitor map</figcaption>
-      <div class="visitors"><script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=BqDLdvKVej3WwDC-jVb1maFvBjfHLOzgN2FgLVECZK8&w=400&t=n&co=eef1f6&cl=c7d0de&cmo=2a4f8c&cmn=b4433b&ct=3d4450"></script></div>
-    </figure>
-  </div>
+  <figure class="visitors" aria-label="Visitor map">
+    <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=BqDLdvKVej3WwDC-jVb1maFvBjfHLOzgN2FgLVECZK8&w=400&t=n&co=eef1f6&cl=c7d0de&cmo=2a4f8c&cmn=b4433b&ct=3d4450"></script>
+    <figcaption id="visit-count"></figcaption>
+  </figure>
 
-  <footer>Last updated December 2026<span class="hits"><img src="https://hits.sh/syang2000.github.io.svg?style=flat-square&amp;label=visitors&amp;labelColor=3d4450&amp;color=2a4f8c" alt="visitor count" loading="lazy"></span></footer>
+  <footer>Last updated December 2026</footer>
 </div>
-<script>
-  const historyMap = document.getElementById("history-map");
-  let totalVisits = 0;
-  for (const city of document.querySelectorAll(".visitor-cities dt")) {
-    const visits = Number(city.nextElementSibling.textContent);
-    totalVisits += visits;
-    const dot = document.createElementNS(historyMap.namespaceURI, "circle");
-    // The land map uses one unit per degree, starting at 180°W, 85°N.
-    dot.setAttribute("cx", 180 + Number(city.dataset.lon));
-    dot.setAttribute("cy", 85 - Number(city.dataset.lat));
-    dot.setAttribute("r", Math.sqrt(visits) * 0.42);
-    const title = document.createElementNS(historyMap.namespaceURI, "title");
-    title.textContent = city.textContent + " · " + visits + " visits";
-    dot.append(title);
-    historyMap.append(dot);
-  }
-  document.getElementById("history-caption").textContent = totalVisits + " historical visits";
-</script>
+<script src="assets/visitor-map.js"></script>
 <script>if (location.search.includes("color")) document.body.classList.add("hued");</script>
 <script>
   // dark mode: remembers the choice, otherwise follows the system setting
