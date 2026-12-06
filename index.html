@@ -145,14 +145,16 @@
   @media (max-width: 720px) { .paper { grid-template-columns: 1fr; gap: 10px; } }
 
   /* lists */
-  .exp .job { display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .education-experience { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .education-experience h2 { scroll-margin-top: 70px; }
+  .exp .job { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
   .exp .job:last-child { border-bottom: none; }
   .exp .when { color: var(--muted); font-size: 13.5px; padding-top: 2px; }
   .exp .org { font-size: 15px; }
   .exp .where { color: var(--muted); font-size: 13.5px; }
   .exp .role { font-size: 13.5px; color: var(--body); }
   .exp .focus { font-size: 13.5px; color: var(--accent); margin-top: 2px; }
-  @media (max-width: 720px) { .exp .job { grid-template-columns: 1fr; gap: 2px; } }
+  @media (max-width: 720px) { .education-experience { grid-template-columns: 1fr; } }
   .rows > div { display: flex; justify-content: space-between; gap: 20px; padding: 3px 0; }
   .rows .r { color: var(--muted); white-space: nowrap; font-size: 13.5px; }
 
@@ -362,67 +364,64 @@
     </div>
   </div>
 
-  <h2 id="education">Education</h2>
-  <div class="exp">
-    <div class="job">
-      <div class="when">2026 – Present</div>
-      <div>
-        <div class="org"><b>Stanford University</b> <span class="where">· Stanford</span></div>
-        <div class="role">Visiting Student, Stanford SALT Lab</div>
-        <div class="focus">Hosted by Prof. Diyi Yang</div>
+  <div class="education-experience">
+    <section>
+      <h2 id="education">Education</h2>
+      <div class="exp">
+        <div class="job">
+          <div class="when">2024 – Present</div>
+          <div>
+            <div class="org"><b>University of Melbourne</b> <span class="where">· Melbourne</span></div>
+            <div class="role">Ph.D. in Computer Science</div>
+            <div class="focus">Language agents and multi-agent systems</div>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when">2022 – 2024</div>
+          <div>
+            <div class="org"><b>University of Sydney</b> <span class="where">· Sydney</span></div>
+            <div class="role">M.S. (Research) in Data Science</div>
+            <div class="focus">First Class Honours</div>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when">2018 – 2022</div>
+          <div>
+            <div class="org"><b>Chongqing University</b> <span class="where">· Chongqing</span></div>
+            <div class="role">Bachelor of Engineering in Civil Engineering</div>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="job">
-      <div class="when">2024 – Present</div>
-      <div>
-        <div class="org"><b>University of Melbourne</b> <span class="where">· Melbourne</span></div>
-        <div class="role">Ph.D. in Computer Science</div>
-        <div class="focus">Advised by Dr. Caren Han and Prof. Eduard Hovy</div>
+    </section>
+    <section>
+      <h2 id="experience">Experience</h2>
+      <div class="exp">
+        <div class="job">
+          <div class="when">Mar – Sep 2026</div>
+          <div>
+            <div class="org"><b>Amazon</b> <span class="where">· Melbourne</span></div>
+            <div class="role">Applied Scientist Intern</div>
+            <div class="focus">Self-improving agent systems</div>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when">Jul – Aug 2025</div>
+          <div>
+            <div class="org"><b>Optiver</b> <span class="where">· Sydney</span></div>
+            <div class="role">Quantitative Researcher Intern, PhD Quant Lab</div>
+            <div class="focus">AI agent evaluation</div>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when">Jul – Aug 2022</div>
+          <div>
+            <div class="org"><b>IBM</b> <span class="where">· Beijing</span></div>
+            <div class="role">Data Science Intern</div>
+            <div class="focus">Fine-tuning language models and LLM evaluation</div>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="job">
-      <div class="when">2022 – 2024</div>
-      <div>
-        <div class="org"><b>University of Sydney</b> <span class="where">· Sydney</span></div>
-        <div class="role">M.S. (Research) in Data Science</div>
-        <div class="focus">First Class Honours</div>
-      </div>
-    </div>
-    <div class="job">
-      <div class="when">2018 – 2022</div>
-      <div>
-        <div class="org"><b>Chongqing University</b> <span class="where">· Chongqing</span></div>
-        <div class="role">Bachelor of Engineering</div>
-      </div>
-    </div>
-  </div>
-
-  <h2 id="experience">Experience</h2>
-  <div class="exp">
-    <div class="job">
-      <div class="when">Mar – Sep 2026</div>
-      <div>
-        <div class="org"><b>Amazon</b> <span class="where">· Melbourne</span></div>
-        <div class="role">Applied Scientist Intern</div>
-        <div class="focus">Self-improving agent systems</div>
-      </div>
-    </div>
-    <div class="job">
-      <div class="when">Jul – Aug 2025</div>
-      <div>
-        <div class="org"><b>Optiver</b> <span class="where">· Sydney</span></div>
-        <div class="role">Quantitative Researcher Intern, PhD Quant Lab</div>
-        <div class="focus">AI agent evaluation</div>
-      </div>
-    </div>
-    <div class="job">
-      <div class="when">Jul – Aug 2022</div>
-      <div>
-        <div class="org"><b>IBM</b> <span class="where">· Beijing</span></div>
-        <div class="role">Data Science Intern</div>
-        <div class="focus">Fine-tuning language models and LLM evaluation</div>
-      </div>
-    </div>
+    </section>
   </div>
 
   <h2 id="awards">Honours &amp; Awards</h2>
