@@ -157,7 +157,7 @@
   .rows .r { color: var(--muted); white-space: nowrap; font-size: 13.5px; }
 
   .hits img { height: 18px; vertical-align: -4px; margin-left: 10px; border-radius: 3px; }
-  .visitors { width: 220px; margin: 40px auto 0; display: flex; justify-content: center; }
+  .visitors { width: 400px; max-width: 100%; margin: 40px auto 0; border-radius: 8px; overflow: hidden; }
   footer { margin-top: 56px; color: var(--muted); font-size: 12px; text-align: center; }
 </style>
 </head>
@@ -168,7 +168,7 @@
     <!-- Put your photo at assets/photo.jpg -->
     <img class="photo" src="assets/photo.jpg" alt="Shuo Yang">
     <div class="name">
-      <h1>Shuo Yang <span class="ipa">(sounds like "Shwaw Yahng")</span><button class="say-btn" id="sayBtn" title="Hear my name" aria-label="Play pronunciation"><i class="fa-solid fa-volume-low"></i></button></h1>
+      <h1>Shuo Yang <span class="ipa">/ʃwɔː jɑːŋ/</span><button class="say-btn" id="sayBtn" title="Hear my name" aria-label="Play pronunciation"><i class="fa-solid fa-volume-low"></i></button></h1>
       <div class="zh">杨朔</div>
       <div class="icons">
         <a href="https://scholar.google.com.au/citations?user=xl7RhJEAAAAJ&hl=en" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
@@ -419,7 +419,7 @@
     <div class="qr-box"><img src="assets/wechat_qr.png" alt="WeChat QR code"><button class="qr-close" aria-label="Close">×</button></div>
   </div>
 
-  <div class="visitors"><script type="text/javascript" id="mmvst_globe" src="https://mapmyvisitors.com/globe.js?d=PJYYKQOImKvKOV6MjYuN3ScdYOXdlH9aKUHipCisSuQ"></script></div>
+  <div class="visitors"><script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=BqDLdvKVej3WwDC-jVb1maFvBjfHLOzgN2FgLVECZK8&w=400&t=n&co=eef1f6&cl=c7d0de&cmo=2a4f8c&cmn=b4433b&ct=3d4450"></script></div>
 
   <footer>Last updated December 2026<span class="hits"><img src="https://hits.sh/syang2000.github.io.svg?style=flat-square&amp;label=visitors&amp;labelColor=3d4450&amp;color=2a4f8c" alt="visitor count" loading="lazy"></span></footer>
 </div>
