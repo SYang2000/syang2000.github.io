@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shuo Yang</title>
+<meta name="description" content="Shuo Yang, PhD candidate at the University of Melbourne. Socially-aware language agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #1d2330;        /* ink: headings, titles */
+    --body: #3d4450;        /* running text */
+    --muted: #7b818c;
+    --line: #e6e6e6;
+    --line-strong: #d0d0d0;
+    --soft: #f6f6f7;
+    --accent: #2a4f8c;      /* slate blue: links, agent icons */
+    --accent-soft: #eef1f6; /* icon panels */
+    --accent-line: #d5ddea;
+    --award: #b4433b;
+    --arrow: #9aa0ab;
+  }
+
+  [data-theme="dark"] {
+    --bg: #15171c; --surface: #1c1f26;
+    --text: #e8eaef; --body: #c3c7d0; --muted: #8b919c;
+    --line: #2b2f38; --line-strong: #3a3f4a; --soft: #20232b;
+    --accent: #8fb0ea; --accent-soft: #212836; --accent-line: #34405a;
+    --award: #f08a80; --arrow: #7c828e;
+  }
+  [data-theme="dark"] .hued { --env-soft: #1c2d2b; --agt-soft: #302818; --hum-soft: #33202a; --env: #5cbdb4; --agt: #e0a64a; --hum: #e88aa1; }
+  [data-theme="dark"] .col .num { color: var(--bg); }
+  [data-theme="dark"] .pimg img { filter: brightness(.9); }
+  body, nav { transition: background-color .2s, color .2s; }
+  .theme-btn { display: inline-block; margin-bottom: 10px; background: none; border: 1px solid var(--line); color: var(--text); border-radius: 6px; width: 30px; height: 26px; cursor: pointer; font-size: 14px; line-height: 1; padding: 0; }
+  .theme-btn:hover { border-color: var(--accent); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--body); font: 300 15px/1.75 Poppins, sans-serif; background: var(--bg); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  b, strong { font-weight: 500; }
+  h1, h2, h3, b, strong, .col .k, .news .d { color: var(--text); }
+  .col { background: var(--surface); }
+  a:hover { text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 3px; }
+  .page { max-width: 880px; margin: 0 auto; padding: 0 24px 64px; }
+
+  /* header */
+  header { display: grid; grid-template-columns: 116px 1fr auto; gap: 28px; align-items: center; padding: 26px 0 18px; }
+  .photo { width: 116px; height: 116px; border-radius: 50%; object-fit: cover; background: var(--line); color: transparent; font-size: 0; }
+  .name h1 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -.01em; }
+  .name .zh { font-size: 22px; font-weight: 400; margin: 2px 0 10px; letter-spacing: .08em; }
+  .name h1 .ipa { font-size: 13px; font-weight: 300; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
+  .say-btn { border: none; background: none; color: var(--muted); cursor: pointer; padding: 0 0 0 4px; font-size: 11px; vertical-align: 2px; }
+  .say-btn:hover { color: var(--text); }
+  .icons { display: flex; gap: 16px; font-size: 17px; }
+  .icons a { color: var(--body); }
+  .icons a:hover { color: var(--accent); text-decoration: none; }
+  .contact i { width: 18px; color: var(--muted); }
+  .qr-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 50; align-items: center; justify-content: center; }
+  .qr-modal.open { display: flex; }
+  .qr-box { position: relative; background: #fff; border-radius: 12px; padding: 10px; }
+  .qr-box img { display: block; width: 260px; height: auto; }
+  .qr-close { position: absolute; top: 4px; right: 8px; border: none; background: none; font-size: 22px; color: #666; cursor: pointer; }
+  .aff { text-align: right; color: var(--muted); line-height: 1.6; }
+  .aff .role { font-size: 18px; font-weight: 500; color: var(--body); margin-bottom: 6px; }
+  @media (max-width: 720px) {
+    header { grid-template-columns: 110px 1fr; }
+    .photo { width: 110px; height: 110px; }
+    .aff { grid-column: 1 / -1; text-align: left; }
+  }
+
+  nav { display: flex; justify-content: space-around; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 6px 0; margin-bottom: 26px; position: sticky; top: 0; background: var(--bg); z-index: 5; }
+  nav a { color: var(--text); font-weight: 400; }
+  nav a:hover { color: var(--accent); text-decoration: none; }
+
+  h2 { font-size: 19px; font-weight: 500; margin: 44px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  p { margin: 0 0 12px; }
+
+  /* hero: bio + three levels of social awareness, above the fold */
+  .hero { margin-top: -6px; }
+  .hero p { margin-bottom: 10px; }
+  .key { color: var(--accent); font-weight: 600; }
+  .hero .after { margin-top: 18px; color: var(--body); }
+  .tri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; scroll-margin-top: 60px; }
+  .col { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .2s, transform .2s; }
+  .col:hover { box-shadow: 0 8px 24px -16px rgba(0,0,0,.35); transform: translateY(-2px); }
+  .fig { background: var(--accent-soft); border-bottom: 1px solid var(--line); padding: 16px 0 12px; }
+  .fig svg { display: block; height: 104px; width: auto; max-width: 92%; margin: 0 auto; }
+  .fig .lb { font: 400 10.5px Poppins, sans-serif; fill: var(--arrow); text-anchor: middle; }
+  .fig .ag { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .fig .pt { fill: none; stroke: var(--text); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .fig .ar { stroke: var(--arrow); stroke-width: 1.6; fill: none; }
+  .fig .dash { stroke-dasharray: 4 4; }
+  .col .body { padding: 12px 14px 12px; flex: 1; display: flex; flex-direction: column; }
+  .col .k { font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  .col .num { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 11px; font-weight: 500; }
+  .col .ex { font-size: 13px; line-height: 1.5; color: var(--body); margin: 4px 0 2px 27px; }
+  .col .sub { color: var(--body); font-size: 13px; line-height: 1.5; margin: 6px 0 10px; }
+  .pills { margin-top: auto; }
+  .pill { display: inline-block; font-size: 11.5px; border: 1px solid var(--accent-line); border-radius: 999px; padding: 0 9px; margin: 0 4px 4px 0; color: var(--accent); line-height: 1.85; background: var(--surface); }
+  .pill:hover { border-color: var(--accent); text-decoration: none; }
+  .pill .oral { color: var(--award); font-weight: 600; }
+  .pill.wip { color: var(--muted); border-style: dashed; border-color: var(--line-strong); }
+  @media (max-width: 760px) { .tri { grid-template-columns: 1fr; } }
+  /* colourful variant (open index.html?color) */
+  .hued { --env: #2a7f7a; --env-soft: #eaf4f2; --agt: #b7791f; --agt-soft: #fbf3e3; --hum: #b4506a; --hum-soft: #f9edf0; }
+  .hued .c-env { --h: var(--env); --hs: var(--env-soft); }
+  .hued .c-agt { --h: var(--agt); --hs: var(--agt-soft); }
+  .hued .c-hum { --h: var(--hum); --hs: var(--hum-soft); }
+  .hued .col .fig { background: var(--hs); }
+  .hued .col .fig .ag { stroke: var(--h); }
+  .hued .col .num { background: var(--h); }
+
+
+
+  /* news */
+  .news { max-height: 232px; overflow-y: auto; padding-right: 10px; border-bottom: 1px solid var(--line);
+          -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent); mask-image: linear-gradient(to bottom, #000 85%, transparent);
+          scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+  .news div { margin-bottom: 6px; }
+  .news div:last-child { margin-bottom: 28px; }
+  .news .d { font-weight: 400; }
+
+  /* publications: plain academic list with paper figures */
+  .pubnote { color: var(--muted); font-size: 13px; margin: -6px 0 22px; }
+  .paper { display: grid; grid-template-columns: 220px 1fr; gap: 26px; align-items: start; margin-bottom: 30px; scroll-margin-top: 60px; }
+  .pimg { display: block; }
+  .pimg img { width: 100%; height: auto; max-height: 150px; object-fit: contain; display: block; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+  .ptitle { display: block; color: var(--text); font-weight: 500; font-size: 15px; line-height: 1.45; margin-bottom: 4px; }
+  .ptitle:hover { color: var(--accent); text-decoration: none; }
+  .pauth { font-size: 13.5px; color: var(--body); line-height: 1.55; }
+  .pauth b { color: var(--text); font-weight: 600; }
+  .pven { font-size: 13.5px; color: var(--body); margin-top: 2px; }
+  .award { color: var(--award); font-weight: 500; }
+  .plinks { font-size: 13.5px; margin-top: 3px; color: var(--muted); }
+  span.ptitle:hover { color: var(--text); }
+  .paper:target .ptitle { color: var(--accent); }
+  @media (max-width: 720px) { .paper { grid-template-columns: 1fr; gap: 10px; } .pimg img { max-height: none; } }
+
+  /* lists */
+  .exp .job { display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .exp .job:last-child { border-bottom: none; }
+  .exp .when { color: var(--muted); font-size: 13.5px; padding-top: 2px; }
+  .exp .org { font-size: 15px; }
+  .exp .where { color: var(--muted); font-size: 13.5px; }
+  .exp .role { font-size: 13.5px; color: var(--body); }
+  .exp .focus { font-size: 13.5px; color: var(--accent); margin-top: 2px; }
+  @media (max-width: 720px) { .exp .job { grid-template-columns: 1fr; gap: 2px; } }
+  .rows > div { display: flex; justify-content: space-between; gap: 20px; padding: 3px 0; }
+  .rows .r { color: var(--muted); white-space: nowrap; font-size: 13.5px; }
+
+  .hits img { height: 18px; vertical-align: -4px; margin-left: 10px; border-radius: 3px; }
+  .visitors { width: 220px; margin: 40px auto 0; display: flex; justify-content: center; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 12px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="page" id="top">
+
+  <header>
+    <!-- Put your photo at assets/photo.jpg -->
+    <img class="photo" src="assets/photo.jpg" alt="Shuo Yang">
+    <div class="name">
+      <h1>Shuo Yang <span class="ipa">(sounds like "Shwaw Yahng")</span><button class="say-btn" id="sayBtn" title="Hear my name" aria-label="Play pronunciation"><i class="fa-solid fa-volume-low"></i></button></h1>
+      <div class="zh">杨朔</div>
+      <div class="icons">
+        <a href="https://scholar.google.com.au/citations?user=xl7RhJEAAAAJ&hl=en" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
+        <a href="https://github.com/syang2000" title="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="assets/Shuo_Yang_CV.pdf" title="CV"><i class="ai ai-cv"></i></a>
+        <a href="https://www.linkedin.com/in/shuo-yang-a0066b267" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="assets/wechat_qr.png" class="wx-open" title="WeChat"><i class="fa-brands fa-weixin"></i></a>
+        <a href="#collaboration" title="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="aff">
+      <button class="theme-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+      <div class="role">PhD Candidate</div>
+      University of Melbourne
+    </div>
+  </header>
+
+  <nav>
+    <a href="#research">Research</a>
+    <a href="#news">News</a>
+    <a href="#preprints">Publications</a>
+    <a href="#experience">Experience</a>
+    <a href="#collaboration">Collaboration</a>
+    <a href="assets/Shuo_Yang_CV.pdf">CV</a>
+  </nav>
+
+  <section class="hero" id="about">
+    <p>I am a second-year PhD candidate at the University of Melbourne, advised by <a href="https://drcarenhan.github.io/">Dr. Caren Han</a> and <a href="https://www.cs.cmu.edu/~hovy/">Prof. Eduard Hovy</a> (CMU, Inaugural ACL Fellow, AAAI Fellow). I am currently working with <a href="https://cs.stanford.edu/~diyiy/group.html">Prof. Diyi Yang at the Stanford SALT Lab</a>. I previously interned at Amazon and IBM as an Applied Scientist Intern.</p>
+    <p>My research focuses on building <b class="key">socially-aware language agents</b> that can adapt to the humans and agents they interact with, fostering <b>collective intelligence</b> while preserving <b>human agency</b>. I study agents through the lens of <b>interaction mechanisms</b>: when to think or act, how to learn from experience, how to divide work with other agents, and how much to take over from humans. These span three kinds of interaction:</p>
+
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <symbol id="i-agent" viewBox="0 0 48 48"><path d="M24 6v6"/><circle cx="24" cy="5" r="1.6"/><rect x="9" y="12" width="30" height="26" rx="7"/><path d="M19 21v6M29 21v6"/><path d="M5 23v6M43 23v6"/></symbol>
+        <symbol id="i-world" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="24" rx="7.5" ry="17"/><path d="M7 24h34"/></symbol>
+        <symbol id="i-human" viewBox="0 0 48 48"><circle cx="24" cy="16" r="8"/><path d="M9 42c1.5-8.5 7.5-13 15-13s13.5 4.5 15 13"/></symbol>
+        <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa0ab"/></marker>
+      </defs>
+    </svg>
+
+    <div class="tri" id="research">
+      <div class="col c-env">
+        <div class="fig"><svg viewBox="0 0 220 90">
+          <use href="#i-agent" x="20" y="21" width="48" height="48" class="ag"/>
+          <use href="#i-world" x="152" y="21" width="48" height="48" class="pt"/>
+          <path d="M76 38H144" class="ar" marker-end="url(#ah)"/>
+          <path d="M144 54H76" class="ar dash" marker-end="url(#ah)"/>
+          <text x="110" y="31" class="lb">action</text>
+          <text x="110" y="70" class="lb">feedback</text>
+        </svg></div>
+        <div class="body">
+          <div class="k"><span class="num">1</span>Agent–Environment</div>
+          <div class="ex">A tool call can turn a right answer wrong.</div>
+        </div>
+      </div>
+      <div class="col c-agt">
+        <div class="fig"><svg viewBox="0 0 220 90">
+          <use href="#i-agent" x="20" y="4" width="40" height="40" class="ag"/>
+          <use href="#i-agent" x="160" y="4" width="40" height="40" class="ag"/>
+          <use href="#i-agent" x="90" y="48" width="40" height="40" class="ag"/>
+          <path d="M68 24H152" class="ar" marker-start="url(#ah)" marker-end="url(#ah)"/>
+          <text x="110" y="16" class="lb">communication</text>
+          <path d="M54 46L86 62" class="ar" marker-start="url(#ah)" marker-end="url(#ah)"/>
+          <path d="M166 46L134 62" class="ar" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        </svg></div>
+        <div class="body">
+          <div class="k"><span class="num">2</span>Agent–Agent</div>
+          <div class="ex">Agents that work well alone can fail as a group.</div>
+        </div>
+      </div>
+      <div class="col c-hum">
+        <div class="fig"><svg viewBox="0 0 220 90">
+          <use href="#i-agent" x="20" y="21" width="48" height="48" class="ag"/>
+          <use href="#i-human" x="152" y="21" width="48" height="48" class="pt"/>
+          <path d="M76 38H144" class="ar" marker-end="url(#ah)"/>
+          <path d="M144 54H76" class="ar" marker-end="url(#ah)"/>
+          <text x="110" y="31" class="lb">assist</text>
+          <text x="110" y="70" class="lb">oversight</text>
+        </svg></div>
+        <div class="body">
+          <div class="k"><span class="num">3</span>Agent–Human</div>
+          <div class="ex">An agent that does the task alone can erode the user's skills.</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <h2 id="news">News</h2>
+  <div class="news">
+    <div><span class="d">Dec 2026:</span> New preprint: <a href="#p-rsi">RSI-Harness</a>, from my internship at Amazon, on optimizing the harness optimizer via recursive self-improvement.</div>
+    <div><span class="d">Aug 2026:</span> Started working with Prof. Diyi Yang at the <a href="https://cs.stanford.edu/~diyiy/group.html">Stanford SALT Lab</a>, focusing on human–agent interaction and its influence on human agency.</div>
+    <div><span class="d">Jul 2026:</span> <a href="#p-toa">ToA-Steer</a> is accepted at the 2nd Workshop on Lifelong Agents @ COLM 2026.</div>
+    <div><span class="d">Apr 2026:</span> <a href="#p-evotool">EvoTool</a> is accepted at ACL 2026 main conference as an <b>oral</b>.</div>
+    <div><span class="d">Apr 2026:</span> Our <a href="#p-survey">survey on misalignment in LLM agents</a> is accepted at the ACL 2026 Workshop on Knowledgeable Foundation Models.</div>
+    <div><span class="d">Mar 2026:</span> Joined Amazon as an Applied Scientist Intern.</div>
+    <div><span class="d">Jan 2026:</span> <a href="#p-tooltree">ToolTree</a> is accepted at ICLR 2026.</div>
+    <div><span class="d">Jul 2025:</span> Joined the Optiver PhD Quant Lab in Sydney, with a travel grant.</div>
+    <div><span class="d">May 2025:</span> <a href="#p-magic">MAGIC-VQA</a> is accepted at Findings of ACL 2025.</div>
+    <div><span class="d">Mar 2025:</span> <a href="#p-mckd">MCKD-VQA</a> received the <b>Best Poster Award</b> at the AAAI 2025 Doctoral Consortium in Philadelphia.</div>
+    <div><span class="d">Sep 2024:</span> Started my PhD at the University of Melbourne with a PhD Research Scholarship.</div>
+    <div><span class="d">Jun 2024:</span> Graduated from the University of Sydney with an M.S. (Research), First Class Honours.</div>
+  </div>
+
+  <h2 id="preprints">Preprints</h2>
+  <div class="pubnote">Full list on <a href="https://scholar.google.com.au/citations?user=xl7RhJEAAAAJ&hl=en">Google Scholar</a></div>
+
+  <div class="paper" id="p-toa">
+    <a class="pimg" href="https://syang2000.github.io/ToA-Steer/"><img src="assets/thumbs/toa.jpg" alt="ToA-Steer" loading="lazy"></a>
+    <div>
+      <a class="ptitle" href="https://syang2000.github.io/ToA-Steer/paper.pdf">To Think or to Act? A Single Activation Direction Controls Adaptive Tool Use in LLM Agents</a>
+      <div class="pauth"><b>Shuo Yang</b>, Caren Han, Shuhe Wang, Eduard Hovy</div>
+      <div class="pven">Accepted at <em>the 2nd Workshop on Lifelong Agents: Learning, Aligning, and Evolving @ COLM 2026</em></div>
+      <div class="plinks"><a href="https://syang2000.github.io/ToA-Steer/">project page</a> / <a href="https://syang2000.github.io/ToA-Steer/paper.pdf">paper</a> / <a href="https://github.com/SYang2000/ToA-Steer">code</a> / <a href="https://huggingface.co/datasets/Pleuron/ToA-Eval">data</a></div>
+    </div>
+  </div>
+
+  <div class="paper" id="p-rsi">
+    <a class="pimg" href="https://syang2000.github.io/RSI-Harness/"><img src="assets/thumbs/rsi.jpg" alt="RSI-Harness" loading="lazy"></a>
+    <div>
+      <a class="ptitle" href="https://syang2000.github.io/RSI-Harness/RSI-Harness.pdf">RSI-Harness: Optimizing the Harness Optimizer via Recursive Self-Improvement</a>
+      <div class="pauth"><b>Shuo Yang</b>, Fan Jiang, Jun Wang, Paul Albert, Caren Han, Eduard Hovy, Julien Monteil</div>
+      <div class="pven"><em>Preprint, 2026</em>. Work done at Amazon.</div>
+      <div class="plinks"><a href="https://syang2000.github.io/RSI-Harness/">project page</a> / <a href="https://syang2000.github.io/RSI-Harness/RSI-Harness.pdf">paper</a> / <a href="https://github.com/SYang2000/RSI-Harness">code</a></div>
+    </div>
+  </div>
+
+  <div class="paper" id="p-space">
+    <a class="pimg" href="https://arxiv.org/abs/2603.20662"><img src="assets/thumbs/space.jpg" alt="Attention in Space" loading="lazy"></a>
+    <div>
+      <a class="ptitle" href="https://arxiv.org/abs/2603.20662">Attention in Space: Functional Roles of VLM Heads for Spatial Reasoning</a>
+      <div class="pauth">Xueqi Ma*, <b>Shuo Yang</b>*, Yanbei Jiang, Shu Liu, Zhenzhen Liu, Jiayang Ao, Xingjun Ma, Sarah Monazam Erfani, James Bailey</div>
+      <div class="pven"><em>arXiv, 2026</em></div>
+      <div class="plinks"><a href="https://arxiv.org/abs/2603.20662">arXiv</a></div>
+    </div>
+  </div>
+
+
+  <h2 id="publications">Publications</h2>
+
+  <div class="paper" id="p-evotool">
+    <a class="pimg" href="https://syang2000.github.io/ACL_2026_EvoTool/"><img src="assets/thumbs/evotool.jpg" alt="EvoTool" loading="lazy"></a>
+    <div>
+      <a class="ptitle" href="https://aclanthology.org/2026.acl-long.2016/">EvoTool: Self-Evolving Tool-Use Policy Optimization in LLM Agents via Blame-Aware Mutation and Diversity-Aware Selection</a>
+      <div class="pauth"><b>Shuo Yang</b>, Soyeon Caren Han, Xueqi Ma, Yan Li, Mohammad Reza Ghasemi Madani, Eduard Hovy</div>
+      <div class="pven"><em>ACL 2026</em> <span class="award">(Oral)</span></div>
+      <div class="plinks"><a href="https://syang2000.github.io/ACL_2026_EvoTool/">project page</a> / <a href="https://aclanthology.org/2026.acl-long.2016/">paper</a> / <a href="https://arxiv.org/abs/2603.04900">arXiv</a> / <a href="https://github.com/SYang2000/ACL_2026_EvoTool">code</a></div>
+    </div>
+  </div>
+
+  <div class="paper" id="p-tooltree">
+    <a class="pimg" href="https://syang2000.github.io/ICLR_2026_ToolTree/"><img src="assets/thumbs/tooltree.jpg" alt="ToolTree" loading="lazy"></a>
+    <div>
+      <a class="ptitle" href="https://openreview.net/forum?id=Ef5O9gNNLE">ToolTree: Efficient LLM Agent Tool Planning via Dual-Feedback Monte Carlo Tree Search and Bidirectional Pruning</a>
+      <div class="pauth"><b>Shuo Yang</b>, Caren Han, Yihao Ding, Shuhe Wang, Eduard Hovy</div>
+      <div class="pven"><em>ICLR 2026</em></div>
+      <div class="plinks"><a href="https://syang2000.github.io/ICLR_2026_ToolTree/">project page</a> / <a href="https://openreview.net/forum?id=Ef5O9gNNLE">paper</a> / <a href="https://arxiv.org/abs/2603.12740">arXiv</a> / <a href="https://github.com/SYang2000/ICLR_2026_ToolTree">code</a></div>
+    </div>
+  </div>
+
+  <div class="paper" id="p-survey">
+    <span class="pimg"><img src="assets/thumbs/survey.jpg" alt="Misalignment survey" loading="lazy"></span>
+    <div>
+      <span class="ptitle">Toward Understanding Misalignment in LLM Agents: A Survey of Taxonomy, Causes, Mitigation, and Evaluation</span>
+      <div class="pauth"><b>Shuo Yang</b>, S. Wang, Y. Li, Caren Han, Y. Ding, Eduard Hovy</div>
+      <div class="pven"><em>ACL 2026 Workshop on Knowledgeable Foundation Models (KnowFM)</em></div>
+    </div>
+  </div>
+
+  <div class="paper" id="p-magic">
+    <a class="pimg" href="https://aclanthology.org/2025.findings-acl.872/"><img src="assets/thumbs/magic.jpg" alt="MAGIC-VQA" loading="lazy"></a>
+    <div>
+      <a class="ptitle" href="https://aclanthology.org/2025.findings-acl.872/">MAGIC-VQA: Multimodal And Grounded Inference with Commonsense Knowledge for Visual Question Answering</a>
+      <div class="pauth"><b>Shuo Yang</b>, Caren Han, Siwen Luo, Eduard Hovy</div>
+      <div class="pven"><em>Findings of ACL 2025</em></div>
+      <div class="plinks"><a href="https://aclanthology.org/2025.findings-acl.872/">paper</a> / <a href="https://github.com/SYang2000/MAGIC-VQA">code</a></div>
+    </div>
+  </div>
+
+  <div class="paper" id="p-mckd">
+    <a class="pimg" href="https://ojs.aaai.org/index.php/AAAI/article/view/35320"><img src="assets/thumbs/mckd.jpg" alt="MCKD-VQA" loading="lazy"></a>
+    <div>
+      <a class="ptitle" href="https://ojs.aaai.org/index.php/AAAI/article/view/35320">Multimodal Commonsense Knowledge Distillation for Visual Question Answering</a>
+      <div class="pauth"><b>Shuo Yang</b>, Siwen Luo, Caren Han</div>
+      <div class="pven"><em>AAAI 2025 Doctoral Consortium</em> <span class="award">(Best Poster Award)</span></div>
+      <div class="plinks"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/35320">paper</a> / <a href="https://github.com/SYang2000/MCKD-VQA">code</a></div>
+    </div>
+  </div>
+
+  <h2 id="experience">Experience</h2>
+  <div class="exp">
+    <div class="job">
+      <div class="when">Mar – Sep 2026</div>
+      <div>
+        <div class="org"><b>Amazon</b> <span class="where">· Melbourne</span></div>
+        <div class="role">Applied Scientist Intern</div>
+        <div class="focus">Self-improving agent systems</div>
+      </div>
+    </div>
+    <div class="job">
+      <div class="when">Jul – Aug 2025</div>
+      <div>
+        <div class="org"><b>Optiver</b> <span class="where">· Sydney</span></div>
+        <div class="role">Quantitative Researcher Intern, PhD Quant Lab</div>
+        <div class="focus">AI agent evaluation</div>
+      </div>
+    </div>
+    <div class="job">
+      <div class="when">Jul – Aug 2022</div>
+      <div>
+        <div class="org"><b>IBM</b> <span class="where">· Beijing</span></div>
+        <div class="role">Data Science Intern</div>
+        <div class="focus">Fine-tuning language models and LLM evaluation</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="awards">Honours &amp; Awards</h2>
+  <div class="rows">
+    <div><span>Best Poster Award, AAAI Doctoral Consortium</span><span class="r">2025</span></div>
+    <div><span>Travel Grants: ICLR 2026, AAAI 2025</span><span class="r">2025–26</span></div>
+    <div><span>Travel Grant, Optiver PhD Quant Lab</span><span class="r">2025</span></div>
+    <div><span>PhD Research Scholarship, University of Melbourne</span><span class="r">2024</span></div>
+    <div><span>First-Class Honours, Master's Thesis, University of Sydney</span><span class="r">2024</span></div>
+    <div><span>National Scholarship, Chongqing University</span><span class="r">2021</span></div>
+  </div>
+
+  <h2 id="service">Academic Service</h2>
+  <div class="rows">
+    <div><span>Area Chair: <a href="https://neurips.cc/virtual/2026/180847">NeurIPS 2026 Workshop on Interpreting Agent Behavior (IAB)</a></span><span class="r">2026</span></div>
+    <div><span>Conference Reviewer: ACL, EMNLP, ICLR, ICML, NeurIPS</span><span class="r">2025–26</span></div>
+    <div><span>Workshop Reviewer: COLM 2026 Workshop on Agent Behavior</span><span class="r">2026</span></div>
+    <div><span>Workshop Reviewer: ICLR 2026 TAE Workshop on Agent Evaluation</span><span class="r">2026</span></div>
+    <div><span>Workshop Reviewer: ICLR 2026 Workshop on Self-Evolving Agents</span><span class="r">2026</span></div>
+    <div><span>Workshop Reviewer: ACL 2026 Workshop on Knowledgeable Foundation Models</span><span class="r">2026</span></div>
+    <div><span>Program Committee: <a href="https://sites.google.com/view/docui-aaai25">AAAI 2025 Workshop on Document Understanding and Intelligence</a></span><span class="r">2025</span></div>
+  </div>
+
+  <h2 id="collaboration">Collaboration</h2>
+  <p>I am always looking for collaborators on agent-related topics, especially recursive self-improvement (RSI), human–agent interaction, multi-agent systems, and agent evaluation. If you are interested, feel free to reach out by email or WeChat.</p>
+  <div class="rows contact">
+    <div><span><i class="fa-solid fa-envelope"></i> <a href="mailto:syang4418@student.unimelb.edu.au">syang4418@student.unimelb.edu.au</a></span></div>
+    <div><span><i class="fa-solid fa-envelope"></i> <a href="mailto:shuoy@stanford.edu">shuoy@stanford.edu</a></span></div>
+    <div><span><i class="fa-brands fa-linkedin"></i> <a href="https://www.linkedin.com/in/shuo-yang-a0066b267">LinkedIn</a></span></div>
+    <div><span><i class="fa-brands fa-weixin"></i> <a href="assets/wechat_qr.png" class="wx-open">WeChat (scan QR code)</a></span></div>
+  </div>
+
+  <div class="qr-modal" id="qrModal" role="dialog" aria-label="WeChat QR code">
+    <div class="qr-box"><img src="assets/wechat_qr.png" alt="WeChat QR code"><button class="qr-close" aria-label="Close">×</button></div>
+  </div>
+
+  <div class="visitors"><script type="text/javascript" id="mmvst_globe" src="https://mapmyvisitors.com/globe.js?d=PJYYKQOImKvKOV6MjYuN3ScdYOXdlH9aKUHipCisSuQ"></script></div>
+
+  <footer>Last updated December 2026<span class="hits"><img src="https://hits.sh/syang2000.github.io.svg?style=flat-square&amp;label=visitors&amp;labelColor=3d4450&amp;color=2a4f8c" alt="visitor count" loading="lazy"></span></footer>
+</div>
+<script>if (location.search.includes("color")) document.body.classList.add("hued");</script>
+<script>
+  // dark mode: remembers the choice, otherwise follows the system setting
+  const root = document.documentElement;
+  root.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.getElementById("themeBtn").onclick = () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    localStorage.setItem("theme", root.dataset.theme);
+  };
+</script>
+<script>
+  // WeChat: show the QR code in an overlay instead of leaving the page
+  const qr = document.getElementById("qrModal");
+  document.querySelectorAll(".wx-open").forEach(a => a.onclick = e => { e.preventDefault(); qr.classList.add("open"); });
+  qr.onclick = e => { if (e.target === qr || e.target.classList.contains("qr-close")) qr.classList.remove("open"); };
+  addEventListener("keydown", e => { if (e.key === "Escape") qr.classList.remove("open"); });
+</script>
+<script>
+  // name pronunciation via the browser's Mandarin voice (English order: Shuò Yáng)
+  document.getElementById("sayBtn").onclick = () => {
+    if (!("speechSynthesis" in window)) return;
+    const u = new SpeechSynthesisUtterance("朔，杨");
+    u.lang = "zh-CN"; u.rate = 0.75;
+    const v = speechSynthesis.getVoices().find(v => v.lang.startsWith("zh-CN") || v.lang.startsWith("zh"));
+    if (v) u.voice = v;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  };
+</script>
+</body>
+</html>
