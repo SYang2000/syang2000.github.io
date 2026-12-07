@@ -161,9 +161,8 @@
   .visitors { width: 720px; max-width: 100%; margin: 40px auto 0; text-align: center; }
   .visitors #mapmyvisitors-widget { max-width: 100%; border-radius: 8px; overflow: hidden; }
   .visitors .mapmyvisitors-map { max-width: 100%; height: auto !important; aspect-ratio: 2.04; background-size: 100% 100%; }
-  .visitors.unified .jvectormap-marker:not([data-index^="place-"]) { display: none; }
+  .visitors .jvectormap-marker:not([data-index^="place-"]) { display: none; }
   .visitors figcaption { color: var(--body); font-size: 16px; margin-top: 8px; }
-  .visitors figcaption small { display: block; font-size: 12px; color: var(--muted); }
   body .jvectormap-tip { font-size: 15px; line-height: 1.4; padding: 5px 9px; }
   footer { margin-top: 56px; color: var(--muted); font-size: 12px; text-align: center; }
 </style>
@@ -463,7 +462,7 @@
 
   <figure class="visitors" aria-label="Visitor map">
     <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=BqDLdvKVej3WwDC-jVb1maFvBjfHLOzgN2FgLVECZK8&w=720&t=n&co=eef1f6&cl=c7d0de&cmo=2a4f8c&cmn=2a4f8c&ct=3d4450"></script>
-    <figcaption><span id="visit-count"></span><small>Country and province totals are shown at representative cities.</small></figcaption>
+    <figcaption id="visit-count"></figcaption>
   </figure>
 
   <footer>Last updated December 2026</footer>

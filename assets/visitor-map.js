@@ -4,7 +4,10 @@
     ["Beijing, China", 39.9, 116.41, 52],
     ["Shanghai, China", 31.23, 121.47, 47],
     ["Hangzhou, China", 30.27, 120.16, 37],
-    ["Shenzhen, China", 22.54, 114.06, 34],
+    ["Shenzhen, China", 22.54, 114.06, 52],
+    ["Guangzhou, China", 23.13, 113.26, 24],
+    ["Seoul, South Korea", 37.57, 126.98, 6],
+    ["Tokyo, Japan", 35.68, 139.69, 3],
     ["Hong Kong, China", 22.32, 114.17, 20],
     ["Singapore, Singapore", 1.35, 103.82, 27],
     ["Melbourne, Australia", -37.81, 144.96, 64],
@@ -41,7 +44,7 @@
     });
     if (known) return known;
 
-    if (city === country || /^unknown(?: location)?$/i.test(city)) {
+    if (city === country) {
       const representative = visitorCountryCities.get(country);
       if (representative) {
         const [name, y, x] = representative;
@@ -62,6 +65,10 @@
       if (live.get(id)?.sourceLabel === config.name) continue;
       const match = /^([\d,]+) (?:recent )?visits? from (.+)$/i.exec(config.name);
       if (!match) continue;
+      if (/\b(?:unknown?|unkown)\b/i.test(match[2])) {
+        if (live.delete(id)) changed = true;
+        continue;
+      }
       const [name, lat, lon] = displayLocation(match[2].trim(), config.latLng);
       live.set(id, { name, lat, lon, visits: Number(match[1].replaceAll(",", "")), sourceLabel: config.name });
       changed = true;
@@ -69,12 +76,7 @@
     if (!changed) return;
 
     const places = new Map(history.map(([name, lat, lon, visits]) => [name, { name, lat, lon, visits }]));
-    let unlocatedVisits = 0;
     for (const point of live.values()) {
-      if (/^unknown(?: location)?$/i.test(point.name.trim())) {
-        unlocatedVisits += point.visits;
-        continue;
-      }
       const existing = places.get(point.name);
       if (existing) existing.visits += point.visits;
       else places.set(point.name, { ...point });
@@ -84,7 +86,7 @@
     const sorted = [...places.values()].sort((a, b) => b.visits - a.visits);
     const maxVisits = sorted[0].visits;
     const markers = {};
-    let total = unlocatedVisits;
+    let total = 0;
     for (const { name, lat, lon, visits } of sorted) {
       const label = name + " · " + visits.toLocaleString("en") + (visits === 1 ? " visit" : " visits");
       markers["place-" + name] = {
