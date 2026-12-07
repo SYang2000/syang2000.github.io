@@ -1,27 +1,27 @@
 (() => {
-  // Historical visits. Province- and country-level entries use representative coordinates.
+  // Display location, coordinates, visits, and original region for regional totals.
   const history = [
-    ["Beijing", 39.90, 116.41, 52],
-    ["Shanghai", 31.23, 121.47, 47],
-    ["Hangzhou", 30.27, 120.16, 37],
-    ["Shenzhen", 22.54, 114.06, 34],
-    ["Hong Kong", 22.32, 114.17, 20],
-    ["Singapore", 1.35, 103.82, 27],
-    ["Melbourne", -37.81, 144.96, 64],
-    ["Boston", 42.36, -71.06, 24],
-    ["San Francisco", 37.77, -122.42, 42],
-    ["Chicago", 41.88, -87.63, 15],
-    ["Canberra", -35.28, 149.13, 8],
-    ["New Zealand", -41.5, 172.8, 10],
-    ["Seattle", 47.61, -122.33, 14],
-    ["Washington, D.C.", 38.91, -77.04, 8],
-    ["Chongqing", 29.56, 106.55, 10],
-    ["Sichuan", 30.62, 102.71, 4],
-    ["Gansu", 36.06, 103.83, 10],
-    ["Nanjing", 32.06, 118.80, 5],
-    ["United Kingdom", 54.3, -2.5, 8],
-    ["Switzerland", 46.82, 8.23, 6],
-    ["Germany", 51.17, 10.45, 2],
+    ["Beijing, China", 39.9, 116.41, 52],
+    ["Shanghai, China", 31.23, 121.47, 47],
+    ["Hangzhou, China", 30.27, 120.16, 37],
+    ["Shenzhen, China", 22.54, 114.06, 34],
+    ["Hong Kong, China", 22.32, 114.17, 20],
+    ["Singapore, Singapore", 1.35, 103.82, 27],
+    ["Melbourne, Australia", -37.81, 144.96, 64],
+    ["Boston, United States", 42.36, -71.06, 24],
+    ["San Francisco, United States", 37.77, -122.42, 42],
+    ["Chicago, United States", 41.88, -87.63, 15],
+    ["Canberra, Australia", -35.28, 149.13, 8],
+    ["Auckland, New Zealand", -36.85, 174.76, 10, "New Zealand"],
+    ["Seattle, United States", 47.61, -122.33, 14],
+    ["Washington, D.C., United States", 38.91, -77.04, 8],
+    ["Chongqing, China", 29.56, 106.55, 10],
+    ["Chengdu, China", 30.57, 104.07, 4, "Sichuan"],
+    ["Lanzhou, China", 36.06, 103.83, 10, "Gansu"],
+    ["Nanjing, China", 32.06, 118.8, 5],
+    ["London, United Kingdom", 51.51, -0.13, 8, "United Kingdom"],
+    ["Zurich, Switzerland", 47.38, 8.54, 6, "Switzerland"],
+    ["Berlin, Germany", 52.52, 13.405, 2, "Germany"],
   ];
 
   const figure = document.querySelector(".visitors");
@@ -29,6 +29,27 @@
   const live = new Map();
   let totalLabel = "";
   let selectedPlace;
+
+  function displayLocation(rawPlace, [lat, lon]) {
+    const parts = rawPlace.split(",").map(part => part.trim());
+    const city = parts[0].replace(/ d\.?c\.?$/i, "");
+    const country = parts.at(-1);
+    const known = history.find(([label, y, x, , region]) => {
+      if (rawPlace === label || (region && (region === rawPlace || (city === region && label.endsWith(", " + country))))) return true;
+      return label.split(",")[0].toLowerCase() === city.toLowerCase()
+        && Math.abs(lat - y) < 1 && Math.abs(lon - x) < 1;
+    });
+    if (known) return known;
+
+    if (city === country || /^unknown(?: location)?$/i.test(city)) {
+      const representative = visitorCountryCities.get(country);
+      if (representative) {
+        const [name, y, x] = representative;
+        return [name + ", " + country, y, x];
+      }
+    }
+    return [parts.length > 1 ? city + ", " + country : rawPlace, lat, lon];
+  }
 
   function refresh() {
     const map = window.vmap_jq?.(figure.querySelector(".jvectormap-container")).data("mapObject");
@@ -41,13 +62,8 @@
       if (live.get(id)?.sourceLabel === config.name) continue;
       const match = /^([\d,]+) (?:recent )?visits? from (.+)$/i.exec(config.name);
       if (!match) continue;
-      const [lat, lon] = config.latLng;
-      const place = match[2];
-      const city = place.split(",")[0].trim().toLowerCase();
-      const known = history.find(([name, y, x]) =>
-        (name.split(",")[0].toLowerCase() === city || (name === "Washington, D.C." && /^washington d\.?c\.?$/i.test(city)))
-        && Math.abs(lat - y) < 1 && Math.abs(lon - x) < 1);
-      live.set(id, { name: known?.[0] ?? place, lat, lon, visits: Number(match[1].replaceAll(",", "")), sourceLabel: config.name });
+      const [name, lat, lon] = displayLocation(match[2].trim(), config.latLng);
+      live.set(id, { name, lat, lon, visits: Number(match[1].replaceAll(",", "")), sourceLabel: config.name });
       changed = true;
     }
     if (!changed) return;
