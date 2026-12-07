@@ -12,6 +12,7 @@
     ["San Francisco", 37.77, -122.42, 42],
     ["Chicago", 41.88, -87.63, 15],
     ["Canberra", -35.28, 149.13, 8],
+    ["New Zealand", -41.5, 172.8, 10],
     ["Seattle", 47.61, -122.33, 14],
     ["Washington, D.C.", 38.91, -77.04, 8],
     ["Chongqing", 29.56, 106.55, 10],
@@ -52,7 +53,12 @@
     if (!changed) return;
 
     const places = new Map(history.map(([name, lat, lon, visits]) => [name, { name, lat, lon, visits }]));
+    let unlocatedVisits = 0;
     for (const point of live.values()) {
+      if (/^unknown(?: location)?$/i.test(point.name.trim())) {
+        unlocatedVisits += point.visits;
+        continue;
+      }
       const existing = places.get(point.name);
       if (existing) existing.visits += point.visits;
       else places.set(point.name, { ...point });
@@ -62,7 +68,7 @@
     const sorted = [...places.values()].sort((a, b) => b.visits - a.visits);
     const maxVisits = sorted[0].visits;
     const markers = {};
-    let total = 0;
+    let total = unlocatedVisits;
     for (const { name, lat, lon, visits } of sorted) {
       const label = name + " · " + visits.toLocaleString("en") + (visits === 1 ? " visit" : " visits");
       markers["place-" + name] = {
