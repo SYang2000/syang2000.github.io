@@ -1,19 +1,20 @@
 (() => {
   // Display location, coordinates, visits, and original region for regional totals.
   const history = [
-    ["Beijing, China", 39.9, 116.41, 52],
-    ["Shanghai, China", 31.23, 121.47, 47],
+    ["Beijing, China", 39.9, 116.41, 42],
+    ["Shanghai, China", 31.23, 121.47, 37],
     ["Hangzhou, China", 30.27, 120.16, 37],
-    ["Shenzhen, China", 22.54, 114.06, 52],
+    ["Shenzhen, China", 22.54, 114.06, 42],
     ["Guangzhou, China", 23.13, 113.26, 24],
     ["Seoul, South Korea", 37.57, 126.98, 6],
     ["Tokyo, Japan", 35.68, 139.69, 3],
     ["Hong Kong, China", 22.32, 114.17, 20],
     ["Singapore, Singapore", 1.35, 103.82, 27],
-    ["Melbourne, Australia", -37.81, 144.96, 64],
+    ["Melbourne, Australia", -37.81, 144.96, 54],
     ["Boston, United States", 42.36, -71.06, 24],
     ["San Francisco, United States", 37.77, -122.42, 42],
     ["Chicago, United States", 41.88, -87.63, 15],
+    ["Sydney, Australia", -33.87, 151.21, 40],
     ["Canberra, Australia", -35.28, 149.13, 8],
     ["Auckland, New Zealand", -36.85, 174.76, 10, "New Zealand"],
     ["Seattle, United States", 47.61, -122.33, 14],
@@ -66,6 +67,7 @@
       const match = /^([\d,]+) (?:recent )?visits? from (.+)$/i.exec(config.name);
       if (!match) continue;
       if (/\b(?:unknown?|unkown)\b/i.test(match[2])) {
+        map.removeMarkers([id]);
         if (live.delete(id)) changed = true;
         continue;
       }
